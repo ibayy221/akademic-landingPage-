@@ -45,7 +45,7 @@
 
             {{-- RIGHT SIDE --}}
             <div class="flex justify-center lg:justify-end">
-                <img src="{{ asset('landing/hero.png') }}"
+                <img src="{{ asset('storage/image/landing/hero-lp3i.jpg') }}"
                     class="w-[300px] md:w-[420px] lg:w-[500px] drop-shadow-xl" alt="Hero Image">
             </div>
 

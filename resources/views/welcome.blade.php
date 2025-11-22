@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LP3I - Kampus Vokasi Terbaik</title>
+    <title>LP3I - Kampus Vokasi Terbayuu</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-white text-gray-800">
@@ -61,7 +61,7 @@
             <!-- Text Content -->
             <div>
                 <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900 mb-6">
-                    Kampus Vokasi Terbaik<br />Untuk Masa Depan Karier Anda
+                    Kampus Vokasi Terbaik<br />Untuk Masa Depan Karier sayaa 😁👍
                 </h2>
                 <p class="text-lg text-gray-600 mb-8">
                     LP3I hadir dengan fokus pendidikan vokasi yang relevan dengan dunia kerja.
@@ -82,7 +82,7 @@
 
             <!-- Image -->
             <div class="flex justify-center">
-                <img src="{{ asset('storage/image/landing/hero-lp3i.jpg') }}" alt="Mahasiswa LP3I" class="w-full max-w-2xl object-cover object-cover rounded-xl shadow-lg" />
+                <img src="{{ asset('storage/app/public/image/landing/hero-lp3i.jpg') }}" alt="Mahasiswa LP3I" class="w-full max-w-2xl object-cover object-cover rounded-xl shadow-lg" />
 
             </div>
         </div>

@@ -10,12 +10,23 @@ return new class extends Migration
     public function up(): void
     {
         // Ubah enum dengan raw SQL (karena Laravel tidak bisa ubah enum langsung via Blueprint)
-        DB::statement("ALTER TABLE ekyc_registrations MODIFY COLUMN status ENUM('draft', 'submitted', 'accepted','rejected') DEFAULT 'draft'");
+        $driver = Schema::getConnection()->getDriverName();
+        if ($driver === 'mysql') {
+            DB::statement("ALTER TABLE ekyc_registrations MODIFY COLUMN status ENUM('draft', 'submitted', 'accepted','rejected') DEFAULT 'draft'");
+        } else {
+            // SQLite (dan beberapa driver lain) tidak mendukung MODIFY COLUMN.
+            // Untuk development lokal yang memakai SQLite, lewati perubahan ini supaya migrasi tidak gagal.
+        }
     }
 
     public function down(): void
     {
         // Rollback ke enum semula
-        DB::statement("ALTER TABLE ekyc_registrations MODIFY COLUMN status ENUM('draft', 'submitted') DEFAULT 'draft'");
+        $driver = Schema::getConnection()->getDriverName();
+        if ($driver === 'mysql') {
+            DB::statement("ALTER TABLE ekyc_registrations MODIFY COLUMN status ENUM('draft', 'submitted') DEFAULT 'draft'");
+        } else {
+            // Tidak ada aksi untuk SQLite.
+        }
     }
 };
